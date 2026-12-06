@@ -103,7 +103,7 @@ Things to note:
 Let's see how Gson and Moshi can deserialize this.
 
 ### Gson Deserialization
-In order to deserialize `List<Vehicle>` we need to add support for [RuntimeTypeAdapterFactory](https://docs.mapbox.com/android/api/mapbox-java/libjava-geojson/4.6.0/com/google/Gson/typeadapters/RuntimeTypeAdapterFactory.html).
+In order to deserialize `List<Vehicle>` we need to add support for [RuntimeTypeAdapterFactory](https://github.com/google/gson/blob/main/extras/src/main/java/com/google/gson/typeadapters/RuntimeTypeAdapterFactory.java).
 
 Here is how Gson object will be constructed
 ```kotlin
@@ -124,7 +124,7 @@ val vehicleContainer = Gson.fromJson(jsonStr, VehicleContainer.class)
 Note that even though our original JSON does not include `model` for `Truck` object Gson will deserialize this object and set `model` to `null` which may lead to unexpected `NullPointerException` later.
 
 ### Moshi Deserialization
-Moshi also supports polymorphic serialization and deserialization via its [PolymorphicJsonAdapterFactory](https://github.com/square/moshi/blob/master/adapters/src/main/java/com/squareup/moshi/adapters/PolymorphicJsonAdapterFactory.java)
+Moshi also supports polymorphic serialization and deserialization via its [PolymorphicJsonAdapterFactory](https://github.com/square/moshi/blob/master/moshi-adapters/src/main/java/com/squareup/moshi/adapters/PolymorphicJsonAdapterFactory.kt)
 
 Before deserialization moshi need to be able to generate relevant adapters. This is done via `@JsonClass(generateAdapter = true)` annotation. For example
 ```kotlin
@@ -167,7 +167,7 @@ val moshi = Moshi.Builder()
 
 After this deserialization process we get a nice `vehicles` list inside `VehiclesContainer` object with one pristine object. 
 
-Similarly you can use other adapters available [here](https://github.com/serj-lotutovici/moshi-lazy-adapters) and [here](https://github.com/square/moshi/tree/master/adapters) to customize moshi as per your needs or you can write your own.
+Similarly you can use other adapters available [here](https://github.com/serj-lotutovici/moshi-lazy-adapters) and [here](https://github.com/square/moshi/tree/master/moshi-adapters) to customize moshi as per your needs or you can write your own.
 
 In my experience while Moshi is some work to begin with first time. It really pays off in long term because of increased trust and quality in your own code. After a migration period of about 2 weeks we never had to deal with those unexpected `NullPointerException`'s because of somebody else's mistake. 
 
