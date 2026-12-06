@@ -6,7 +6,7 @@ author: Abhishek
 categories: Android, Testing, UI Testing, Espresso
 ---
 
-In my [last article](https://medium.com/swlh/espresso-unit-testing-and-things-to-watch-out-in-android-b5435a91c677) I listed out some of the issues that we faced when trying to setup `AndroidX Testing Framework` with [Espresso](https://developer.android.com/training/testing/ui-testing/espresso-testing). While there were many issues, in the end tests ran successfully and I hoped this was one time thing. 
+In my [last article](https://medium.com/swlh/espresso-unit-testing-and-things-to-watch-out-in-android-b5435a91c677) I listed out some of the issues that we faced when trying to setup `AndroidX Testing Framework` with [Espresso](https://developer.android.com/training/testing/espresso). While there were many issues, in the end tests ran successfully and I hoped this was one time thing. 
 
 Turns out that was not the case at all!
 
