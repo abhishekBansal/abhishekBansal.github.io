@@ -24,6 +24,31 @@
 
 /* Small Devices, Tablets */
 @media only screen and (max-width : 768px) {
+  .wrap-content {
+    padding: 18px 16px;
+    font-size: 18px;
+    line-height: 1.6;
+
+    ul, ol {
+      padding-left: 1.35em;
+    }
+
+    pre {
+      padding: 0.85rem 1rem;
+      font-size: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    blockquote {
+      padding: 0.65rem 1rem;
+    }
+
+    table {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
   .sidebar {
     position: relative;
     display: flex;
@@ -68,7 +93,19 @@
 /* Extra Small Devices, Phones */
 @media only screen and (max-width : 480px) {
   .content-box {
-    padding: 10px;
+    padding: 8px;
+  }
+  .wrap-content {
+    padding: 16px 14px;
+  }
+  .header-page .page-title {
+    font-size: 1.55em;
+  }
+  .page-footer .page-share a,
+  .page-footer .page-tag a {
+    padding: 8px 12px;
+    font-size: 12px;
+    margin-bottom: 6px;
   }
   .post {
     width: 98%;
