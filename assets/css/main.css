@@ -444,9 +444,17 @@ template {
 }
 
 .highlighter-rouge {
-  color: #ce887b;
   font-weight: 400;
-  padding: 0.1rem 0.1rem;
+}
+
+:not(pre) > code,
+code.highlighter-rouge {
+  background-color: #f3f4f6;
+  color: #b91c48;
+  font-size: 0.85em;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 0;
 }
 
 .highlight .hll {
@@ -798,32 +806,35 @@ img + em {
 }
 
 blockquote {
-  border-left: 3px solid #000;
-  padding-left: 1.1rem;
-  padding-bottom: 0.5rem;
-  padding-top: 0.5rem;
-  margin-left: 1rem;
+  border-left: 3px solid #263959;
+  padding: 0.75rem 1.25rem;
+  margin: 0 0 1.45em;
   font-style: italic;
-  color: #555555;
-  background-color: #eeeeee;
+  color: #444444;
+  background-color: #f7f8fa;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
 }
 
 pre {
-  padding: 1rem 2rem;
-  overflow: auto;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  word-break: break-all;
+  padding: 1rem 1.5rem;
+  overflow-x: auto;
+  white-space: pre;
+  word-break: normal;
+  font-size: 15px;
+  line-height: 1.55;
+  border-radius: 6px;
 }
 
 pre code {
   border: 0;
-  padding-right: 0;
-  padding-left: 0;
-  overflow: auto;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  word-break: break-all;
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+  white-space: pre;
+  word-break: normal;
 }
 
 table {
@@ -890,6 +901,11 @@ table tfoot td {
 
 .post, .article-page {
   background-color: #fff;
+}
+
+.article-page {
+  width: 100%;
+  min-width: 0;
 }
 
 ::-moz-selection {
@@ -1197,11 +1213,55 @@ a.newer-posts:hover {
 /* - - - - - - - - - - Post Page Styles - - - - - - - - - - */
 .wrap-content {
   padding: 20px;
+  font-family: "Source Serif 4", source-serif-pro, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-size: 20px;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+  color: #292929;
+}
+
+.wrap-content h1,
+.wrap-content h2,
+.wrap-content h3,
+.wrap-content h4,
+.wrap-content h5,
+.wrap-content h6 {
+  font-family: 'Lato', sans-serif;
+  color: #1f2937;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.wrap-content h2 {
+  font-size: 1.5em;
+  margin: 2em 0 0.6em;
+}
+
+.wrap-content h3 {
+  font-size: 1.25em;
+  margin: 1.75em 0 0.5em;
+}
+
+.wrap-content h4 {
+  font-size: 1.1em;
+  margin: 1.5em 0 0.4em;
+}
+
+.wrap-content p,
+.wrap-content ul,
+.wrap-content ol,
+.wrap-content pre {
+  margin-top: 0;
+  margin-bottom: 1.45em;
+}
+
+.wrap-content li + li {
+  margin-top: 0.4em;
 }
 
 .header-page {
   text-align: center;
-  margin: 10px 0;
+  margin: 10px 0 30px;
 }
 
 .header-page .page-title {
@@ -1211,10 +1271,12 @@ a.newer-posts:hover {
 }
 
 .header-page .page-date {
-  color: #a0a0a0;
-  font-weight: 300;
+  font-family: 'Lato', sans-serif;
+  color: #6b6b6b;
+  font-weight: 400;
   font-size: 12px;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .page-cover-image {
@@ -1249,6 +1311,7 @@ a.newer-posts:hover {
 }
 
 .page-footer {
+  font-family: 'Lato', sans-serif;
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1391,6 +1454,28 @@ a.newer-posts:hover {
 
 /* Small Devices, Tablets */
 @media only screen and (max-width: 768px) {
+  .wrap-content {
+    padding: 18px 16px;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .wrap-content ul,
+  .wrap-content ol {
+    padding-left: 1.35em;
+  }
+  .wrap-content pre {
+    padding: 0.85rem 1rem;
+    font-size: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wrap-content blockquote {
+    padding: 0.65rem 1rem;
+  }
+  .wrap-content table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
   .sidebar {
     position: relative;
     display: -webkit-box;
@@ -1454,7 +1539,19 @@ a.newer-posts:hover {
 /* Extra Small Devices, Phones */
 @media only screen and (max-width: 480px) {
   .content-box {
-    padding: 10px;
+    padding: 8px;
+  }
+  .wrap-content {
+    padding: 16px 14px;
+  }
+  .header-page .page-title {
+    font-size: 1.55em;
+  }
+  .page-footer .page-share a,
+  .page-footer .page-tag a {
+    padding: 8px 12px;
+    font-size: 12px;
+    margin-bottom: 6px;
   }
   .post {
     width: 98%;
@@ -1499,6 +1596,7 @@ a.newer-posts:hover {
 }
 
 .wrap-content table {
+  font-family: 'Lato', sans-serif;
   width: 100%;
   margin: 1.2em 0;
   border: 1px solid #e1e5ea;
@@ -1554,6 +1652,7 @@ a.newer-posts:hover {
 }
 
 .wrap-content details > summary {
+  font-family: 'Lato', sans-serif;
   padding: 12px 16px;
   cursor: pointer;
   list-style-position: inside;
