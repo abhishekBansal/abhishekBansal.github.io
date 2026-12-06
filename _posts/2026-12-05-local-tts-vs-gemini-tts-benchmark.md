@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Can a Local TTS Model Match Gemini? I Benchmarked 10 of Them"
+title: "Can a Local TTS Model Match Frontier? Benchmarking Gemini vs Local TTS models."
 date: 2026-12-05 12:00:00 +0530
 categories: [AI, Machine Learning, TTS, LLM]
 author: Abhishek Bansal
@@ -96,7 +96,6 @@ The full text of each is in [Appendix A](#appendix-scripts).
 - **Built-in voice:** each model's own default, preset or described voice, female where I could choose. Qwen3-TTS had no native English female preset, so I used its Serena speaker.
 - **Cloned voice:** each model that supports cloning copied the same 17.8 second reference from [LJ Speech](https://keithito.com/LJ-Speech-Dataset/), a public domain dataset.
 
-
 ## Two ways of judging
 
 ### Blind human testing
@@ -157,7 +156,7 @@ I transcribed every synthetic clip with Whisper large-v3-turbo and compared the 
 
 I noticed that the CosyVoice 3 clip was incomplete and still gave it 8, because I liked the tone. A **listening score alone is not enough**: if you automate speech generation, add a **transcription check**. The two failing clips are in [Appendix C](#appendix-failures).
 
-# Speed and memory
+## Speed and memory
 
 Real-time factor (RTF) is processing time divided by audio length, so lower is faster. An RTF of 0.1 means ten seconds of speech takes one second to generate.
 
@@ -178,13 +177,13 @@ Real-time factor (RTF) is processing time divided by audio length, so lower is f
 
 The timings are not strictly comparable, because the llama.cpp runs include loading the model and the others do not. Orpheus also decoded its audio on the CPU in my setup.
 
-# LLM Judge vs Me
+## LLM Judge vs Me
 
-|                                            | My rating | Gemini Flash judge | Gemini Pro judge |
-| :----------------------------------------- | :-------: | :----------------: | :--------------: |
-| Average score over all clips               |    7.0    |        5.1         |       4.0        |
-| Real human recordings                      |    7.0    |        5.3         |       4.3        |
-| Gemini TTS                                 |   10.0    |        7.8         |       6.8        |
+|                              | My rating | Gemini Flash judge | Gemini Pro judge |
+| :--------------------------- | :-------: | :----------------: | :--------------: |
+| Average score over all clips |    7.0    |        5.1         |       4.0        |
+| Real human recordings        |    7.0    |        5.3         |       4.3        |
+| Gemini TTS                   |   10.0    |        7.8         |       6.8        |
 
 It would seem that I had lower expectations 😅. My noob ears rated every TTS much higher than LLM counter parts.
 
@@ -196,7 +195,6 @@ It would seem that I had lower expectations 😅. My noob ears rated every TTS m
 # Limitations
 
 By no means this is a comprehensive production grade excersize. There are a numereous limitations like single language, one rater, four short scripts only, default settings in each model and what not.
-
 
 # Verdict
 
